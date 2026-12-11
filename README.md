@@ -1,6 +1,6 @@
 # Online-Shopping-Application
 shopping application
-q1 : include project objective and atleast 5 major features and commit changes with meaningful commit msेु
+
 # Online Shopping Application
 
 ## Project Objective

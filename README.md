@@ -1,2 +1,27 @@
 # Online-Shopping-Application
 shopping application
+q1 : include project objective and atleast 5 major features and commit changes with meaningful commit msेु
+# Online Shopping Application
+
+## Project Objective
+To develop an online shopping application where users can browse products, register, log in and purchase products online.
+
+## Major Features
+- User Registration and Login
+- Product Listing
+- Product Search
+- Shopping Cart
+- Online Order Placement
+- Order Management
+- User Profile Management
+
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+- React
+- Node.js
+- MongoDB
+
+## Project Description
+This project provides an easy-to-use platform for customers to shop online.

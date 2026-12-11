@@ -25,3 +25,12 @@ To develop an online shopping application where users can browse products, regis
 
 ## Project Description
 This project provides an easy-to-use platform for customers to shop online.
+
+## User Registration Module
+
+### Features
+1. New User Registration
+2. Name and Email Validation
+3. Password Creation
+4. Secure User Login
+5. User Profile Creation

@@ -1,0 +1,11 @@
+{
+  "name": "online-shopping-application",
+  "version": "1.0.0",
+  "description": "Online shopping application with payment gateway integration",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping - Checkout</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.4rem; }
+    label { display: block; margin-top: 1rem; }
+    input { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: 0.6rem 1.2rem; background: #0a7d2c; color: #fff; border: none; cursor: pointer; }
+    button:disabled { background: #999; }
+    #status { margin-top: 1rem; white-space: pre-wrap; }
+    .error { color: #b00020; }
+    .success { color: #0a7d2c; }
+  </style>
+</head>
+<body>
+  <h1>Checkout - Secure Payment</h1>
+  <form id="payment-form">
+    <label>
+      Amount (in paise, e.g. 49900 = Rs 499.00)
+      <input type="number" id="amount" min="1" step="1" value="49900" required>
+    </label>
+    <button type="submit" id="pay-button">Pay Now</button>
+  </form>
+  <div id="status"></div>
+  <script>
+    const form = document.getElementById('payment-form');
+    const statusEl = document.getElementById('status');
+    const payButton = document.getElementById('pay-button');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      payButton.disabled = true;
+      statusEl.textContent = 'Creating order...';
+      statusEl.className = '';
+      try {
+        const amount = parseInt(document.getElementById('amount').value, 10);
+        const createRes = await fetch('/api/payments/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount, currency: 'INR' }),
+        });
+        const createData = await createRes.json();
+        if (!createRes.ok) throw new Error(createData.error || 'Failed to create order');
+
+        // In production the Razorpay checkout modal opens here and returns
+        // the payment id and signature after the customer completes payment.
+        statusEl.textContent = 'Order created: ' + createData.order.id + '\nComplete the payment in the gateway checkout.';
+        statusEl.className = 'success';
+      } catch (err) {
+        statusEl.textContent = 'Error: ' + err.message;
+        statusEl.className = 'error';
+      } finally {
+        payButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -34,3 +34,13 @@ This project provides an easy-to-use platform for customers to shop online.
 3. Password Creation
 4. Secure User Login
 5. User Profile Creation
+
+## Payment Gateway Module
+
+Secure online payments via Razorpay. See [docs/payment-gateway-integration.md](docs/payment-gateway-integration.md) for setup and API details.
+
+```
+cp .env.example .env   # fill in gateway credentials
+npm start              # start the server
+npm test               # run payment tests
+```
